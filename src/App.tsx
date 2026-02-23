@@ -8,9 +8,9 @@ function App() {
   }}>
     <GridItem area='nav'><NavBar></NavBar></GridItem>
     <Show above="lg"> {/*eventhough we set breakpoints for mobile and lg devices aside appears in mobile so to prevent this we wrap this griditem inside show*/}
-    <GridItem area='aside' bg='gold'>Aside</GridItem>
+    <GridItem area='aside'>Aside</GridItem>
     </Show>
-    <GridItem area='main' bg='dodgerblue'>Main</GridItem>
+    <GridItem area='main'>Main</GridItem>
   </Grid>
 }
 
