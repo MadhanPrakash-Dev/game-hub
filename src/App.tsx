@@ -1,5 +1,6 @@
 import { Grid, GridItem,Show} from '@chakra-ui/react'
 import NavBar from './components/NavBar'
+import GameGrid from './components/GameGrid'
 
 function App() {
   return <Grid templateAreas={{
@@ -10,7 +11,7 @@ function App() {
     <Show above="lg"> {/*eventhough we set breakpoints for mobile and lg devices aside appears in mobile so to prevent this we wrap this griditem inside show*/}
     <GridItem area='aside'>Aside</GridItem>
     </Show>
-    <GridItem area='main'>Main</GridItem>
+    <GridItem area='main'><GameGrid></GameGrid></GridItem>
   </Grid>
 }
 
