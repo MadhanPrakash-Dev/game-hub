@@ -1,26 +1,10 @@
-import React, { useEffect, useState } from 'react'
-import apiClient from '../services/api-client';
-import { Text } from '@chakra-ui/react';
+import { Text } from "@chakra-ui/react";
+import useGames from "../hooks/useGames";
 
-interface Game{
-    id:number;
-    name:string;
-}
-
-interface FetchGamesResponse{
-    count:number;
-    results:Game[];
-}
 
 const GameGrid = () => {
-    const[games,setGames]=useState<Game[]>([]);
-    const[error,setError]=useState('');//now we use effect hook to send fetch request to the backend
-
-    useEffect(()=>{
-        apiClient.get<FetchGamesResponse>('/games') /*send the request to  the games endpoint*/
-              .then(res=>setGames(res.data.results))/* we create an interface to deefine the shape of response object*/
-              .catch(err=> setError(err.message));
-    })
+    const{games,error}=useGames();//our component is lot cleaner it doesn't know about making http request,it's primarily responsible for returning markup
+   
 
   return (
     <>
