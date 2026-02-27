@@ -25,7 +25,7 @@ const PlatformIconList = ({platforms}:Props) => {
         web:BsGlobe
     }
   return (
-    <HStack marginY={1}> {/*numeric value without postfix (ie,10) it will be a multiple of theme.space ie., default space in chakra is 4px so if you give 10 4*10=40px*,its better to use numeric values to be consistent through our application but sometimes if you want precise control use exact pixel value/}
+    <HStack marginY={1}> {/*numeric value without postfix (ie,10) it will be a multiple of theme.space ie., default space in chakra is 4px so if you give 10 4*10=40px*,its better to use numeric values to be consistent through our application but sometimes if you want precise control use exact pixel value*/}
        {platforms.map((platform)=>(
         <Icon as={iconMap[platform.slug]} color='gray.500'></Icon>
        ))}    

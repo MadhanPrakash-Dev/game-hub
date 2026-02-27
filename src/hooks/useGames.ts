@@ -13,6 +13,7 @@ export interface Game{
     name:string;
     background_image:string;//property in rawg api documentation
     parent_platforms:{platform:Platform}[]   //parent_platform is not a platform[] array its an array of objects where each object has a property called platform of type platform
+    metacritic:number;
 }
 
 interface FetchGamesResponse{
