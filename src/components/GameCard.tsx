@@ -10,7 +10,7 @@ interface Props{
 
 const GameCard = ({game}:Props) => {
   return (
-    <Card borderRadius={10} overflow='hidden'>{/*after border radius we have roundcorners on the bottom but not on top because the image is bigger than its container so overflow:hidden will solve the issue*/}
+    <Card width='300px' borderRadius={10} overflow='hidden'>{/*after border radius we have roundcorners on the bottom but not on top because the image is bigger than its container so overflow:hidden will solve the issue*/}
         <Image src={getCroppedImageUrl(game.background_image)}></Image>{/*game.background_image is passed as an argument to getCroppedImageUrl*/}
         <CardBody>
             <Heading fontSize='2xl'>{game.name}</Heading>
