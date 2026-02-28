@@ -6,14 +6,14 @@ import GameCardContainer from "./GameCardContainer";
 
 
 const GameGrid = () => {
-    const{games,error,isLoading}=useGames();//our component is lot cleaner it doesn't know about making http request,it's primarily responsible for returning markup
+    const{data,error,isLoading}=useGames();//our component is lot cleaner it doesn't know about making http request,it's primarily responsible for returning markup //herewe are reanming data to games
     const skeletons=[1,2,3,4,5,6,7,8];
   return (
     <>
     {error && <Text>{error}</Text>}
     <SimpleGrid columns={{sm:1,md:2,lg:3,xl:4}} padding='10px' spacing={10}>{/*cols={3} nu previous a kuduthom now we give object with breakpoints*/}
       {isLoading && skeletons.map(skeleton=><GameCardContainer><GameCardSkeleton key={skeleton}></GameCardSkeleton></GameCardContainer>)}{/* if isLoading is true*/}
-        {games.map(game=>(<GameCardContainer><GameCard key={game.id} game={game}></GameCard></GameCardContainer>))}
+        {data.map(game=>(<GameCardContainer><GameCard key={game.id} game={game}></GameCard></GameCardContainer>))}
     </SimpleGrid>
     </>
   );
