@@ -1,4 +1,5 @@
 import useData from "./useData";
+import { Genre } from "./useGenres";
 
 export interface Platform{
     id:number;
@@ -14,6 +15,6 @@ export interface Game{
     metacritic:number;
 }
 
-const useGames=()=> useData<Game>('/games');
-
+const useGames=(selectedGenre:Genre|null)=> useData<Game>('/games',{params:{genres:selectedGenre?.id}},[selectedGenre?.id]);//params is property of axiosrequestconfig,optional chaining is because selected genres can be null
+//last argument is for array of dependencies in this case we want to be dependent on selectedgenre.id
 export default useGames;
