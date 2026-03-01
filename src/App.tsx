@@ -19,7 +19,7 @@ function App() {//to share selected genre with gamegrid,to share state b/w two c
   >
     <GridItem area='nav'><NavBar></NavBar></GridItem>
     <Show above="lg"> {/*eventhough we set breakpoints for mobile and lg devices aside appears in mobile so to prevent this we wrap this griditem inside show*/}
-    <GridItem area='aside' paddingX={5}><GenreList onSelectGenre={(genre)=>setSelectedGenre(genre)}></GenreList></GridItem>
+    <GridItem area='aside' paddingX={5}><GenreList selectedGenre={selectedGenre} onSelectGenre={(genre)=>setSelectedGenre(genre)}></GenreList></GridItem>
     </Show>                                                                   {/*the above onselectgenre causes the app component to rerender*/}
     <GridItem area='main'><GameGrid selectedGenre={selectedGenre}></GameGrid></GridItem>{/*in the next render we pass the selected genre to the gamegrid*/}
   </Grid>

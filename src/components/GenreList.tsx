@@ -4,9 +4,10 @@ import getCroppedImageUrl from '../services/image-url';
 
 interface Props{
   onSelectGenre:(genre:Genre)=>void;//when we select genre this component should notify the app component to set the selectedgenre,the component holding some state should be the one updating it
+  selectedGenre:Genre|null;//for highlighting the selected genre
 }
 
-const GenreList = ({onSelectGenre}:Props) => {
+const GenreList = ({selectedGenre,onSelectGenre}:Props) => {
     const {data,isLoading,error}=useGenres();
     if(error) return null;//instead of showing too many errors in a page we'll show nothing when there is an error in side panel
 
@@ -17,8 +18,8 @@ const GenreList = ({onSelectGenre}:Props) => {
           <ListItem key={genre.id} paddingY='5px'>
           <HStack>
             <Image boxSize='32px' borderRadius={8} src={getCroppedImageUrl(genre.image_background)}></Image>
-            <Button onClick={()=>onSelectGenre(genre)} fontSize='lg' variant='link'>{genre.name}</Button>{/*variant=link so that our button look like links*/}
-          </HStack></ListItem>))}
+            <Button fontWeight={genre.id === selectedGenre?.id?'bold':'normal'} onClick={()=>onSelectGenre(genre)} fontSize='lg' variant='link'>{genre.name}</Button>{/*variant=link so that our button look like links*/}
+          </HStack></ListItem>))}{/*optional chaining in selected genre because it can also be null*/}
     </List>
   )
 }
