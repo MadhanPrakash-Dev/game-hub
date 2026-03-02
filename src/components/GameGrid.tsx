@@ -16,7 +16,7 @@ const GameGrid = ({gameQuery}:Props) => {
   return (
     <>
     {error && <Text>{error}</Text>}
-    <SimpleGrid columns={{sm:1,md:2,lg:3,xl:4}} padding='10px' spacing={3}>{/*cols={3} nu previous a kuduthom now we give object with breakpoints*/}
+    <SimpleGrid columns={{sm:1,md:2,lg:3,xl:4}} padding='10px' spacing={6}>{/*cols={3} nu previous a kuduthom now we give object with breakpoints*/}
       {isLoading && skeletons.map(skeleton=><GameCardContainer  key={skeleton}><GameCardSkeleton></GameCardSkeleton></GameCardContainer>)}{/* if isLoading is true*/}
         {data.map(game=>(<GameCardContainer key={game.id}><GameCard  game={game}></GameCard></GameCardContainer>))}
     </SimpleGrid>

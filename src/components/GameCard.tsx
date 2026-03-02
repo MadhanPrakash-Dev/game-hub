@@ -13,11 +13,11 @@ const GameCard = ({game}:Props) => {
     <Card >{/*after border radius we have roundcorners on the bottom but not on top because the image is bigger than its container so overflow:hidden will solve the issue*/}
         <Image src={getCroppedImageUrl(game.background_image)}></Image>{/*game.background_image is passed as an argument to getCroppedImageUrl*/}
         <CardBody>
-            <Heading fontSize='2xl'>{game.name}</Heading>
-            <HStack justifyContent='space-between'>
+            <HStack justifyContent='space-between' marginBottom={3}>
                 <PlatformIconList platforms={game.parent_platforms.map(p=>p.platform)}></PlatformIconList>{/* with this mapping we are constructing an array of platform objects*/}
                 <CriticScore score={game.metacritic}></CriticScore>
             </HStack>
+             <Heading fontSize='2xl'>{game.name}</Heading>
         </CardBody>
         </Card>
   )
