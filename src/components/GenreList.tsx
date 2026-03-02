@@ -9,8 +9,7 @@ interface Props{
 
 const GenreList = ({selectedGenre,onSelectGenre}:Props) => {
     const {data,isLoading,error}=useGenres();
-    if(error) return null;//instead of showing too many errors in a page we'll show nothing when there is an error in side panel
-
+    if(error) return null;//the both if statements are not needed since we make the genres static these 2 if's are left incase if we change our minds in the future 
     if(isLoading) return <Spinner></Spinner>//for aside if loading is true we return a spinner component in chakra
   return (//here ul,li a chakra la ulla list,list item vechu replace pannirukom so we can display list without bullet points
     <>
