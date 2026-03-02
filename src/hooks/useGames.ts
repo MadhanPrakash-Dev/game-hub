@@ -23,7 +23,8 @@ const useGames = (gameQuery: GameQuery) =>
       params: {
         genres: gameQuery.genre?.id,
         parent_platforms: gameQuery.platform?.id,
-        ordering:gameQuery.sortOrder//with this query object we dont need to add sortorder as another dependency below
+        ordering:gameQuery.sortOrder,//with this query object we dont need to add sortorder as another dependency below
+        search:gameQuery.searchText
       },
     },
     [gameQuery],
