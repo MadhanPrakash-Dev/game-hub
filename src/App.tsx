@@ -7,9 +7,13 @@ import { Genre } from './hooks/useGenres'
 import PlatformSelector from './components/PlatformSelector'
 import { Platform } from './hooks/useGames'
 
+export interface GameQuery{
+  genre:Genre|null;
+  platform:Platform|null;
+}
+
 function App() {//to share selected genre with gamegrid,to share state b/w two components-we should lift it up to its closest parent its the app component thats where we have the genrelist and gamegrid
-  const[selectedGenre,setSelectedGenre]=useState<Genre|null>(null);//initially no genre is selected<genre>given  is because we cannot set selectedgenre to any value other than null because the ts compiler doesnt know that this variable can store genre objects 
-  const[selectedPlatform,setSelectedPlatform]=useState<Platform|null>(null);
+  const[gameQuery,setGameQuery]=useState<GameQuery>({} as GameQuery)//previous state variables are replaced with this line so we pack related variables inside an object so here we use query object pattern
 
   return <Grid templateAreas={{
     base:`"nav" "main"`,//for mobile devices we want to have only nav and main
@@ -22,9 +26,9 @@ function App() {//to share selected genre with gamegrid,to share state b/w two c
   >
     <GridItem area='nav'><NavBar></NavBar></GridItem>
     <Show above="lg"> {/*eventhough we set breakpoints for mobile and lg devices aside appears in mobile so to prevent this we wrap this griditem inside show*/}
-    <GridItem area='aside' paddingX={5}><GenreList selectedGenre={selectedGenre} onSelectGenre={(genre)=>setSelectedGenre(genre)}></GenreList></GridItem>
+    <GridItem area='aside' paddingX={5}><GenreList selectedGenre={gameQuery.genre} onSelectGenre={(genre)=>setGameQuery({...gameQuery,genre})}></GenreList></GridItem>
     </Show>                                                                   {/*the above onselectgenre causes the app component to rerender*/}
-    <GridItem area='main'><PlatformSelector selectedPlatform={selectedPlatform} onSelectPlatform={(platform)=>setSelectedPlatform(platform)}></PlatformSelector><GameGrid selectedPlatform={selectedPlatform} selectedGenre={selectedGenre}></GameGrid></GridItem>{/*in the next render we pass the selected genre to the gamegrid*/}
+    <GridItem area='main'><PlatformSelector selectedPlatform={gameQuery.platform} onSelectPlatform={(platform)=>setGameQuery({...gameQuery,platform})}></PlatformSelector><GameGrid gameQuery={gameQuery}></GameGrid></GridItem>{/*in the next render we pass the selected genre to the gamegrid*/}
   </Grid>
 }
 
